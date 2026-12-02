@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone Eats First - StarSugar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body data-stage="1">
+
+  <div id="backdrop" aria-hidden="true"></div>
+  <div id="virusOverlay" aria-hidden="true"></div>
+
+  <div id="lockEffect" aria-hidden="true">
+    <div class="error-screen">
+      <small>PHONE_EATS_FIRST.exe // FATAL ERROR</small>
+      <span>SIGNAL LOST</span>
+      <small>EXIT ACCESS DENIED ▮</small>
+    </div>
+  </div>
+
+  <header id="topbar" hidden>
+    <div class="brand">
+      <div>
+        Star Sugar
+        <small>PHONE EATS FIRST</small>
+      </div>
+    </div>
+    <button id="soundToggle" class="sound" aria-pressed="false">
+      Sound: on
+    </button>
+  </header>
+
+  <audio id="lockAudio" preload="auto">
+    <source src="./sound/sound4.mp3" type="audio/mpeg">
+    <source src="./sound/sound4.MP3" type="audio/mpeg">
+  </audio>
+
+  <main id="app"></main>
+
+
+  <!-- Stage 1: Welcome page -->
+
+  <template id="welcomeTemplate">
+    <section class="scene welcome">
+      <div class="welcome-content">
+
+        <img class="welcome-logo"
+             src="./img/logo.PNG"
+             alt="Star Sugar"
+             onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='./img/logo.png'}else{this.hidden=true;this.nextElementSibling.hidden=false}">
+
+        <h1 class="logo-fallback" hidden>Star Sugar</h1>
+
+        <button class="enter-bubble"
+                data-action="enter"
+                aria-label="Enter the café">
+          <span>ENTER</span>
+        </button>
+
+        <p class="welcome-line">
+          Welcome to StarSugar.
+          <br>
+          <span>
+            The trending café made for creators —
+            picture-perfect desserts and your next viral post await!
+          </span>
+        </p>
+
+      </div>
+    </section>
+  </template>
+
+
+  <!-- Dessert menu item -->
+
+  <template id="menuItemTemplate">
+    <button class="menu-item">
+
+      <div class="menu-photo"></div>
+
+      <div class="menu-label">
+        <h2></h2>
+        <p></p>
+
+        <div class="menu-price">
+          <span class="item-price"></span>
+          <span class="menu-plus">＋</span>
+        </div>
+      </div>
+
+    </button>
+  </template>
+
+
+  <!-- Stage 2: Dessert menu -->
+
+  <template id="menuTemplate">
+    <section class="scene menu-layout">
+
+      <div class="menu-sheet">
+        <div class="menu-inner">
+
+          <div class="menu-heading">
+            <span>STAR SUGAR</span>
+            <h1>Dessert Menu</h1>
+            <span>TODAY'S SPECIALS</span>
+          </div>
+
+          <div class="menu-list" id="mainMenuItems"></div>
+
+        </div>
+      </div>
+
+      <aside class="panel order-panel">
+
+        <p class="eyebrow">YOUR SWEET SELECTION</p>
+
+        <h2>My Order</h2>
+
+        <p class="sub" id="orderCount"></p>
+
+        <div class="order-list" id="orderItems"></div>
+
+        <div class="total">
+          <span>Total</span>
+          <span id="orderTotal"></span>
+        </div>
+
+        <div class="nudge" id="orderNudge"></div>
+
+        <button class="btn"
+                data-action="dine"
+                id="beginTasting"
+                hidden>
+        Let's Tasting →
+        </button>
+
+        <p class="sub" id="orderMinimum"></p>
+
+      </aside>
+
+    </section>
+  </template>
+
+
+  <!-- Stage 3: Dining table -->
+
+  <template id="diningTemplate">
+    <section class="scene dining-scene">
+
+      <div class="scene-heading">
+        <p class="eyebrow">TABLE FOR ONE</p>
+        <h1>Picture Perfect.</h1>
+        <p class="sub">
+          Your desserts have arrived. Capture your sweet moment.
+        </p>
+      </div>
+
+      <div class="table-layout single">
+        <div class="table-wrap" id="diningTable"></div>
+      </div>
+
+      <div class="actions dining-actions">
+        <button class="btn" data-action="camera">
+          📷 Phone Eats First
+        </button>
+      </div>
+
+    </section>
+  </template>
+
+
+  <!-- Stage 4: Photography and social media -->
+
+  <template id="cameraTemplate">
+    <section class="scene camera-scene">
+
+      <div class="scene-heading">
+        <p class="eyebrow" id="cameraTag">
+          CAPTURE THE MOMENT
+        </p>
+        <h1 id="cameraTitle">Phone Eats First.</h1>
+        <p class="sub">
+          Frame the whole table or tap a dessert for a close-up.
+        </p>
+      </div>
+
+      <div class="table-layout camera-layout">
+
+        <!-- Left column -->
+
+        <div class="camera-left">
+
+          <!-- Creator Performance Dashboard -->
+
+          <section class="creator-dashboard"
+                   aria-label="Creator performance">
+
+            <div class="creator-heading">
+
+              <span id="creatorTitle">
+                 YOUR CREATOR PERFORMANCE ✧
+              </span>
+
+              <span class="creator-live">
+                <i></i> LIVE
+              </span>
+
+            </div>
+
+            <div class="creator-metrics">
+
+              <div class="creator-metric">
+
+                <span class="creator-label">
+                  ♡ TOTAL LIKES
+                </span>
+
+                <strong id="creatorLikes">0</strong>
+
+                <span class="creator-gain" id="likesGain">
+                  Your viral moment awaits
+                </span>
+
+              </div>
+
+              <div class="creator-metric">
+
+                <span class="creator-label">
+                  ♧ FOLLOWERS
+                </span>
+
+                <strong id="creatorFollowers">120</strong>
+
+                <span class="creator-gain" id="followersGain">
+                  Build your audience
+                </span>
+
+              </div>
+
+            </div>
+
+            <div class="creator-status">
+
+              <span>
+                POSTS <b id="creatorPosts">00</b>
+              </span>
+
+              <div class="creator-signal">
+
+                <span>
+                  SIGNAL <b id="creatorSignal">0%</b>
+                </span>
+
+                <div class="creator-signal-track">
+                  <i id="creatorSignalBar" style="width:0%"></i>
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <div class="table-wrap" id="cameraTable"></div>
+
+        </div>
+
+
+        <!-- Right column -->
+
+        <div class="side camera-side">
+
+          <!-- Smartphone camera -->
+
+          <div class="phone">
+
+            <div class="phone-screen">
+
+              <div class="phone-top">
+                <span>12:08</span>
+                <span>@star.sugar</span>
+                <span id="phoneStatus">●</span>
+              </div>
+
+              <div class="camera-view"
+                   id="cameraView"
+                   tabindex="0"
+                   aria-label="Camera view: drag or use arrow keys to move the frame">
+              </div>
+
+              <div class="framing-tools">
+
+                <span>
+                  Drag to frame · Tap a dessert to focus
+                </span>
+
+                <button class="sound" data-action="reset-framing">
+                  1× Reset
+                </button>
+
+              </div>
+
+              <div class="sliders">
+
+                <div>
+                  <label for="angle">
+                    Angle <span id="angleValue">0°</span>
+                  </label>
+
+                  <input id="angle"
+                         data-camera="angle"
+                         type="range"
+                         min="-30"
+                         max="30"
+                         step="1"
+                         value="0">
+                </div>
+
+                <div>
+                  <label for="zoom">
+                    Zoom <span id="zoomValue">1×</span>
+                  </label>
+
+                  <input id="zoom"
+                         data-camera="zoom"
+                         type="range"
+                         min="0.8"
+                         max="10"
+                         step="0.1"
+                         value="1">
+                </div>
+
+                <div>
+                  <label for="brightness">
+                    Brightness
+                    <span id="brightnessValue">100%</span>
+                  </label>
+
+                  <input id="brightness"
+                         data-camera="brightness"
+                         type="range"
+                         min="70"
+                         max="140"
+                         step="5"
+                         value="100">
+                </div>
+
+              </div>
+
+              <div class="camera-actions">
+
+                <button class="shutter"
+                        id="captureButton"
+                        data-action="photo"
+                        aria-label="Capture photo">
+                </button>
+
+                <button class="btn"
+                        id="publishButton"
+                        data-action="publish"
+                        disabled>
+                  Publish to Social Media →
+                </button>
+
+              </div>
+
+              <div class="gallery"
+                   id="cameraGallery"
+                   aria-label="Captured table photos">
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Live Feedback -->
+
+          <div class="panel social">
+
+            <h2>Live Feedback ♡</h2>
+
+            <div id="algorithm" class="algorithm">
+
+              <div class="algorithm-top">
+
+                <b>FOR YOU · Creator dashboard</b>
+
+                <span class="reach-label"
+                      id="algorithmReach">
+                </span>
+
+              </div>
+
+              <div class="meter">
+                <span id="algorithmMeter"></span>
+              </div>
+
+              <div class="prediction" id="firstPrediction">
+
+                <div class="prediction-boost">
+
+                  <small>New creator opportunity</small>
+
+                  <strong>♡ 10K+</strong>
+
+                  <span class="boost-tag">
+                    Your first post could go viral!
+                  </span>
+
+                </div>
+
+              </div>
+
+              <div class="prediction"
+                   id="laterPrediction"
+                   hidden>
+
+                <div class="prediction-current">
+
+                  <small>Next post estimate</small>
+
+                  <strong id="algorithmCurrent"></strong>
+
+                </div>
+
+                <div class="prediction-boost"
+                     id="algorithmBoostCard">
+
+                  <small>With one more dessert</small>
+
+                  <strong id="algorithmBoost"></strong>
+
+                  <span class="boost-tag"
+                        id="algorithmBonus">
+                  </span>
+
+                </div>
+
+              </div>
+
+              <p id="algorithmHint"></p>
+
+            </div>
+
+            <p class="sub">
+              Comments: <b id="commentTotal">0</b>
+            </p>
+
+            <p class="sub" id="cameraMessage"></p>
+
+            <div class="actions">
+
+              <button class="btn"
+                      id="addExtraButton"
+                      data-action="extra">
+                Add One More for Content
+              </button>
+
+              <button class="btn secondary"
+                      data-action="leave">
+                I'm Done. Let Me Leave →
+              </button>
+
+            </div>
+
+            <div id="liveNotices"
+                 class="notifications"
+                 role="log"
+                 aria-live="polite">
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+  </template>
+
+
+  <!-- Stage 5: Locked exit -->
+
+  <template id="lockTemplate">
+
+    <section class="scene">
+
+      <div class="scene-heading">
+
+        <p class="eyebrow">PHONE_EATS_FIRST.exe</p>
+
+        <h1>EXIT DENIED.</h1>
+
+        <p class="sub" id="lockSubtitle"></p>
+
+      </div>
+
+      <div class="table-layout">
+
+        <div class="table-wrap" id="lockedTable"></div>
+
+        <div class="panel lock-panel">
+
+          <div class="lock-icon">🔒</div>
+
+          <h2>The door is locked.</h2>
+
+          <p>
+            <span id="exitLikes"></span> likes.
+            <span id="exitFollowers"></span> new followers.
+            <br>
+            <span id="exitDesserts"></span> desserts still untouched.
+          </p>
+
+          <p class="consequence">
+
+            <span id="initialDesserts"></span> originally ordered
+            +
+            <span id="extraDesserts"></span> added for content.
+
+            <br>
+
+            Extra time at the table:
+            <span id="extraTime"></span> seconds.
+
+          </p>
+
+          <div class="gallery" id="lockGallery"></div>
+
+          <p id="lockAudioStatus"
+             class="sub"
+             role="status">
+          </p>
+
+          <button id="retryLockSound"
+                  class="btn secondary"
+                  data-action="retry-sound"
+                  hidden>
+            Retry sound
+          </button>
+
+          <p class="sub"
+             id="lockMessage"
+             style="margin-top:14px">
+          </p>
+
+          <div class="actions">
+
+            <button class="btn" data-action="cleanup">
+              Return to the Table
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </template>
+
+
+  <!-- Stage 6: Back to reality -->
+
+  <template id="cleanupTemplate">
+
+    <section class="scene">
+
+      <div class="scene-heading">
+
+        <p class="eyebrow" id="cleanupTag"></p>
+
+        <h1 id="cleanupTitle"></h1>
+
+        <p class="sub" id="cleanupSubtitle"></p>
+
+      </div>
+
+      <div class="table-layout">
+
+        <div class="table-wrap" id="cleanupTable"></div>
+
+        <div class="panel cleanup-panel">
+
+          <h2 id="remainingTitle"></h2>
+
+          <div class="meter">
+            <span id="eatenMeter"></span>
+          </div>
+
+          <p class="sub">
+            Eaten: <span id="eatenCount"></span>
+          </p>
+
+          <div class="selected-preview"
+               id="selectedPreview">
+          </div>
+
+          <p class="sub"
+             id="selectedName"
+             style="margin-bottom:10px">
+          </p>
+
+          <button class="btn hold"
+                  id="eatButton"
+                  data-action="hold">
+
+            <span class="fill"></span>
+
+            <b>Press &amp; Hold to Eat</b>
+
+          </button>
+
+          <p class="message" id="cleanupMessage"></p>
+
+          <p class="sub" id="virusLabel">
+            Virus remaining: <span id="virusPercent"></span>
+          </p>
+
+          <div class="meter" id="virusMeter">
+            <span id="virusFill"
+                  style="background:#ce527d">
+            </span>
+          </div>
+
+          <div class="notifications"
+               id="cleanupNotices">
+          </div>
+
+          <p class="done" id="returnMessage" hidden>
+            Returning to StarSugar…
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </template>
+
+
+  <!-- Floating dessert menu -->
+
+  <dialog id="extraMenu" aria-labelledby="extraTitle">
+
+    <div class="menu-sheet">
+
+      <div class="menu-inner">
+
+        <div class="extra-header">
+
+          <div>
+
+            <p class="eyebrow">STARSUGAR</p>
+
+            <h2 id="extraTitle">Dessert Menu</h2>
+
+            <p id="extraCount" class="sub"></p>
+
+          </div>
+
+          <button class="btn secondary"
+                  data-action="extra-close"
+                  aria-label="Close dessert menu">
+            ✕
+          </button>
+
+        </div>
+
+        <div class="menu-list" id="extraItems"></div>
+
+        <div class="extra-footer">
+
+          <button class="btn" data-action="extra-close">
+            Back to Camera →
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+
+  <!-- Creator forecast popup -->
+
+  <dialog id="forecastDialog"
+          aria-labelledby="forecastTitle">
+
+    <div class="forecast-content">
+
+      <p class="eyebrow">
+        FOR YOU · CREATOR INSIGHTS
+      </p>
+
+      <h2 id="forecastTitle">
+        You're getting noticed!
+      </h2>
+
+      <p id="forecastReward" class="forecast-reward">
+
+        <strong>
+
+          <span id="forecastActualLikes"></span> likes
+          ·
+          <span id="forecastActualFollowers"></span> followers
+
+        </strong>
+
+        <br>
+
+        <span id="firstPostReward">
+          Your first post is trending!
+        </span>
+
+        <span class="sub" id="previousReward" hidden>
+
+          Previous estimate:
+          <span id="previousEstimate"></span> likes
+
+          <br>
+
+          Actual result:
+          <span id="actualResult"></span> likes
+
+          (<span id="deliveryPercent"></span>% of estimate)
+
+        </span>
+
+      </p>
+
+      <div id="forecastDetails">
+
+        <div class="forecast-reach">
+
+          Current reach
+
+          <strong id="forecastReach"></strong>
+
+        </div>
+
+        <div class="meter forecast-meter"
+             id="forecastMeter">
+
+          <span id="forecastFill"></span>
+
+        </div>
+
+        <div class="forecast-urgency"
+             id="forecastUrgency">
+
+          <b id="urgencyTitle"></b>
+
+          <span id="urgencyLoss"></span>
+
+        </div>
+
+        <div class="forecast-numbers">
+
+          <div>
+
+            <small>Next post estimate</small>
+
+            <strong id="forecastCurrent"></strong>
+
+          </div>
+
+          <div class="prediction-boost"
+               id="forecastBoostCard">
+
+            <small>With one more dessert</small>
+
+            <strong id="forecastBoost"></strong>
+
+            <span class="boost-tag" id="forecastBonus"></span>
+
+          </div>
+
+        </div>
+
+        <p class="forecast-hint" id="forecastHint"></p>
+
+      </div>
+
+      <div class="forecast-actions">
+
+        <button class="btn" data-forecast="extra">
+          Add a dessert &amp; boost reach →
+        </button>
+
+        <button class="btn secondary"
+                data-forecast="continue">
+          Keep taking photos
+        </button>
+
+        <button class="btn secondary forecast-leave"
+                data-forecast="leave">
+          I'm done. Let me leave.
+        </button>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+  <div id="toast"
+       role="status"
+       aria-live="polite">
+  </div>
+
+</body>
+</html>
